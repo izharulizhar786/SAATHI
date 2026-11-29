@@ -82,3 +82,18 @@ Default URL is `http://10.0.2.2:8000`.
 
 ## Model note
 The default backend model is configurable with `GEMINI_MODEL` in `.env`. Model access, free-tier quotas and pricing can change; check Google AI Studio and official Gemini API documentation for the project before demo day.
+
+## Run with Docker Compose (from repository root)
+
+1. Install Docker Desktop and start it.
+2. In a terminal, open the cloned SAATHI repository root (the folder containing `docker-compose.yml`).
+3. Start the backend with:
+
+```bash
+docker compose up --build
+```
+
+4. Open `http://localhost:8000/health` to check the backend.
+5. To enable AI replies, set `GEMINI_API_KEY` in your terminal environment before starting Docker Compose. Keep the key private; never commit it to GitHub. Without a key, the backend starts but the chat endpoint explains that the key is not configured.
+
+Stop with `Ctrl+C`; optionally run `docker compose down`.
