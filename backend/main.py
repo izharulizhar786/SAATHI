@@ -2,6 +2,8 @@ import os
 import asyncio
 import httpx
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from pathlib import Path
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -31,7 +33,7 @@ class ChatRequest(BaseModel):
 
 @app.get("/")
 async def root():
-    return {"name": APP_NAME, "status": "running", "docs": "/docs"}
+    return FileResponse(Path(__file__).with_name("index.html"))
 
 @app.get("/health")
 async def health():
