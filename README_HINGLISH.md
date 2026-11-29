@@ -83,17 +83,20 @@ Default URL is `http://10.0.2.2:8000`.
 ## Model note
 The default backend model is configurable with `GEMINI_MODEL` in `.env`. Model access, free-tier quotas and pricing can change; check Google AI Studio and official Gemini API documentation for the project before demo day.
 
-## Run with Docker Compose (from repository root)
+## Run the SAATHI web demo with Docker Compose (from repository root)
 
 1. Install Docker Desktop and start it.
-2. In a terminal, open the cloned SAATHI repository root (the folder containing `docker-compose.yml`).
-3. Start the backend with:
+2. Open a terminal in the cloned SAATHI repository root (the folder containing `docker-compose.yml`).
+3. Start the app:
 
 ```bash
 docker compose up --build
 ```
 
-4. Open `http://localhost:8000/health` to check the backend.
-5. To enable AI replies, set `GEMINI_API_KEY` in your terminal environment before starting Docker Compose. Keep the key private; never commit it to GitHub. Without a key, the backend starts but the chat endpoint explains that the key is not configured.
+4. Open `http://localhost:8000` for the SAATHI web interface.
+5. Open `http://localhost:8000/health` for the backend health check.
+6. To enable live AI replies, set `GEMINI_API_KEY` in your terminal environment before starting Compose. Keep the key private; never commit it to GitHub. Without a key, the web interface still loads and clearly explains that AI chat is not configured.
+
+The web demo supports typed Hindi/Hinglish/English questions, optional browser speech input where supported, and spoken replies where browser text-to-speech is available. It provides guidance only; it does not automatically send messages, place calls, make payments or control the phone.
 
 Stop with `Ctrl+C`; optionally run `docker compose down`.
