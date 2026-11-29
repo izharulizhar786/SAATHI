@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b35">
+  <title>SAATHI — Your Digital Saathi</title>
+  <style>
+    :root{color-scheme:light;--ink:#18332f;--muted:#63736f;--green:#145c4b;--mint:#e9f5ef;--line:#dce8e2;--paper:#fff;--bg:#f4f8f5;--gold:#f5bd58}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+    .shell{max-width:980px;margin:0 auto;padding:22px 18px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:var(--green);color:white;display:grid;place-items:center;font-size:25px;font-weight:800}
+    h1{font-size:25px;line-height:1.1;margin:0}.tag{font-size:13px;color:var(--muted);margin-top:4px}.status{font-size:12px;color:var(--green);background:var(--mint);border:1px solid #cde6d8;border-radius:99px;padding:7px 11px;white-space:nowrap}
+    .hero{background:linear-gradient(130deg,#123b35,#1e725a);color:white;border-radius:24px;padding:26px;margin-bottom:18px;box-shadow:0 12px 30px #123b3518}
+    .hero h2{font-size:clamp(23px,4vw,34px);line-height:1.18;margin:0 0 9px}.hero p{margin:0;color:#e1f0e9;max-width:680px}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 6px 20px #173b3010}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.label{font-weight:700;margin:0 0 10px}
+    .langs{display:flex;gap:8px}.lang{border:1px solid var(--line);background:white;color:var(--ink);border-radius:99px;padding:8px 14px;cursor:pointer;font-weight:600}.lang.active{background:var(--green);color:white;border-color:var(--green)}
+    .chat{margin-top:16px;min-height:190px;max-height:380px;overflow:auto;background:#f8fbf9;border:1px solid var(--line);border-radius:16px;padding:14px}
+    .empty{color:var(--muted);text-align:center;padding:36px 12px}.bubble{max-width:88%;padding:12px 14px;border-radius:16px;margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere}.user{background:#dff1e7;margin-left:auto;border-bottom-right-radius:5px}.assistant{background:white;border:1px solid var(--line);margin-right:auto;border-bottom-left-radius:5px}
+    textarea{width:100%;resize:vertical;min-height:94px;border:1px solid #cbdad2;border-radius:14px;padding:14px;font:inherit;color:var(--ink);outline:none}textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #145c4b18}
+    .controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}.left,.right{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+    button{font:inherit}.action{border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer}.primary{background:var(--green);color:white}.secondary{background:var(--mint);color:var(--green);border:1px solid #cde6d8}.action:disabled{opacity:.55;cursor:not-allowed}
+    .hint{font-size:12px;color:var(--muted);margin-top:12px}.notice{display:none;margin-top:12px;padding:11px 13px;border-radius:12px;background:#fff4df;color:#6b4a13;border:1px solid #f0d7a8;font-size:14px}
+    .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 12px;color:#31534a;cursor:pointer;font-size:13px}
+    footer{font-size:12px;color:var(--muted);text-align:center;margin:18px 0 0}.small{font-size:12px;color:var(--muted)}
+    @media(max-width:600px){.shell{padding:15px 12px 28px}.hero{padding:21px}.card{padding:15px}.status{font-size:11px}.bubble{max-width:96%}.controls .left,.controls .right{width:100%}.controls .action{flex:1}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><div class="logo" aria-hidden="true">स</div><div><h1>SAATHI</h1><div class="tag">Aapka digital saathi · Simple. Safe. Supportive.</div></div></div>
+      <div class="status" id="serviceStatus">● Service ready</div>
+    </header>
+    <section class="hero">
+      <h2>Namaste! Main SAATHI hoon. 👋</h2>
+      <p>Phone aur digital services ko samajhne mein main aapki madad karunga. Apna sawaal Hindi, Hinglish ya English mein likhiye — main aasan steps mein samjhaunga.</p>
+    </section>
+    <section class="card" aria-label="SAATHI chat">
+      <div class="row">
+        <p class="label">Apni language chuniye</p>
+        <div class="langs" role="group" aria-label="Language">
+          <button class="lang active" data-lang="hi-IN" type="button">हिंदी</button>
+          <button class="lang" data-lang="en-IN" type="button">English</button>
+        </div>
+      </div>
+      <div class="chat" id="chat" aria-live="polite"><div class="empty" id="empty">Yahan aapki baatcheet dikhegi.<br>Shuru karne ke liye neeche apna sawaal likhiye.</div></div>
+      <div class="quick" aria-label="Example questions">
+        <button class="chip" type="button" data-prompt="Mujhe WhatsApp par message bhejne ke steps samjhao.">WhatsApp kaise chalayein?</button>
+        <button class="chip" type="button" data-prompt="OTP kisi ke saath share karna safe hai?">OTP safe hai?</button>
+        <button class="chip" type="button" data-prompt="Internet par information kaise search karun?">Internet kaise use karein?</button>
+      </div>
+      <div style="margin-top:16px">
+        <label class="label" for="message">Aapka sawaal</label>
+        <textarea id="message" maxlength="10000" placeholder="Yahan type karein... jaise: WhatsApp par photo kaise bhejte hain?"></textarea>
+        <div class="controls">
+          <div class="left">
+            <button class="action secondary" id="micBtn" type="button">🎙️ Bolkar likhein</button>
+            <button class="action secondary" id="clearBtn" type="button">Clear</button>
+          </div>
+          <div class="right">
+            <button class="action primary" id="sendBtn" type="button">SAATHI se poochhein →</button>
+          </div>
+        </div>
+        <div class="notice" id="notice" role="status"></div>
+        <div class="hint">SAATHI guidance deta hai. Yeh demo apne aap WhatsApp message, call, payment ya phone action perform nahi karta.</div>
+      </div>
+    </section>
+    <footer>SAATHI · Everyday Access for All · Prototype demo</footer>
+  </main>
+<script>
+(() => {
+  const chat = document.getElementById('chat');
+  const input = document.getElementById('message');
+  const send = document.getElementById('sendBtn');
+  const mic = document.getElementById('micBtn');
+  const notice = document.getElementById('notice');
+  const empty = document.getElementById('empty');
+  const status = document.getElementById('serviceStatus');
+  let language = 'hi-IN';
+  let history = [];
+  function showNotice(text){notice.textContent=text;notice.style.display='block'}
+  function hideNotice(){notice.textContent='';notice.style.display='none'}
+  function addBubble(text, who){if(empty) empty.remove();const el=document.createElement('div');el.className='bubble '+who;el.textContent=text;chat.appendChild(el);chat.scrollTop=chat.scrollHeight;return el}
+  document.querySelectorAll('.lang').forEach(btn=>btn.addEventListener('click',()=>{language=btn.dataset.lang;document.querySelectorAll('.lang').forEach(x=>x.classList.toggle('active',x===btn));input.placeholder=language==='hi-IN'?'Yahan type karein... jaise: WhatsApp par photo kaise bhejte hain?':'Type your question here...'}));
+  document.querySelectorAll('.chip').forEach(btn=>btn.addEventListener('click',()=>{input.value=btn.dataset.prompt;input.focus()}));
+  document.getElementById('clearBtn').addEventListener('click',()=>{input.value='';history=[];chat.replaceChildren();const e=document.createElement('div');e.className='empty';e.id='empty';e.textContent='Nayi baatcheet shuru karein. Apna sawaal neeche likhiye.';chat.appendChild(e);hideNotice()});
+  async function ask(){const message=input.value.trim();if(!message)return;hideNotice();addBubble(message,'user');history.push({role:'user',text:message});input.value='';send.disabled=true;send.textContent='Soch raha hoon…';const pending=addBubble('SAATHI jawab taiyar kar raha hai…','assistant');
+    try{const response=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,history:history.slice(0,-1),language})});const data=await response.json();if(!response.ok)throw new Error(data.detail||'Abhi jawab nahi mil paya.');const reply=data.reply||'Maaf kijiye, jawab nahi mila.';pending.textContent=reply;history.push({role:'model',text:reply});if('speechSynthesis'in window){const utterance=new SpeechSynthesisUtterance(reply);utterance.lang=language==='hi-IN'?'hi-IN':'en-IN';window.speechSynthesis.cancel();window.speechSynthesis.speak(utterance)}}catch(err){pending.textContent='';pending.remove();showNotice(err.message+' Aap apni API key configure karke AI chat chala sakte hain.');}
+    finally{send.disabled=false;send.textContent='SAATHI se poochhein →';}}
+  send.addEventListener('click',ask);
+  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask()}});
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SpeechRecognition){const recognition=new SpeechRecognition();recognition.interimResults=false;recognition.onresult=e=>{input.value=(input.value+' '+e.results[0][0].transcript).trim();input.focus()};recognition.onerror=()=>showNotice('Voice input abhi available nahi hai. Aap type karke sawaal pooch sakte hain.');mic.addEventListener('click',()=>{hideNotice();recognition.lang=language;recognition.start()})}
+  else{mic.addEventListener('click',()=>showNotice('Is browser mein voice typing supported nahi hai. Keyboard se sawaal type karein.'))}
+  fetch('/health').then(r=>r.json()).then(d=>{status.textContent=d.api_key_configured?'● AI service connected':'● Demo ready · AI key not set';if(!d.api_key_configured)showNotice('Demo screen ready hai. AI jawab ke liye server par GEMINI_API_KEY configure karna hoga.')}).catch(()=>{status.textContent='● Service status unavailable'});
+})();
+</script>
+</body>
+</html>
