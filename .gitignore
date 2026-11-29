@@ -1,0 +1,14 @@
+.idea/
+.gradle/
+local.properties
+**/build/
+backend/.env
+backend/.venv/
+backend/__pycache__/
+*.iml
+.DS_Store
+
+.env
+**/.env
+.kotlin/
+backend/main_old.py
